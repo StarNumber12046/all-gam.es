@@ -199,7 +199,7 @@ class BrowserController {
             // Navigate to the local HTML file
             const filePath = path.resolve("Offline_Download_Version.html");
             //await this.page.goto(`file://${filePath}`);
-            await this.page.goto("https://classic.minecraft.net/");
+            await this.page.goto("https://diekmann.github.io/wasm-fizzbuzz/doom/");
             console.log("Browser initialized successfully");
         }
         catch (error) {
