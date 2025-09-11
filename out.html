@@ -145,21 +145,21 @@ img:on('mousemove', function(event)
     trace.log(Time.now())
     local x = event.x - img.position.x
     local y = event.y - img.position.y
-    if lastX ~= event.x or lastY ~= event.y then
+    if lastX ~= x or lastY ~= y then
         if timer:elapsed() > .150 then
-            trace.log('Mouse at: ' .. event.x .. ', ' .. event.y)
-            fetch("http://127.0.0.1:3000/input?type=input&event=mousemove&x=" .. event.x .. "&y=" .. event.y, {
+            trace.log('Mouse at: ' .. x .. ', ' .. y)
+            fetch("http://127.0.0.1:3000/input?type=input&event=mousemove&x=" .. x .. "&y=" .. y, {
                 method = "POST"
             })
-            lastX = event.x
-            lastY = event.y
+            lastX = x
+            lastY = y
             timer:reset()
             trace.log("RESET STUFF")
         else
             trace.log('Time passed: ' .. (timer:elapsed()))
         end
     else
-        trace.log('Mouse at: ' .. event.x .. ', ' .. event.y)
+        trace.log('Mouse at: ' .. x .. ', ' .. y)
         trace.log('Last pos: ' .. lastX .. ', ' .. lastY)
     end
 
