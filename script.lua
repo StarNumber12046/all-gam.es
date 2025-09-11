@@ -15,13 +15,13 @@ trace.log(img:getAttribute("src"))
 --     trace.log("LOAD")
 --     setTimeout(function()
 --         trace.log("TIMEOUT")
---         img:setAttribute("src", "http://127.0.0.1:3000/screenshot?_=" .. Time.now())
+--         img:setAttribute("src", "https://gurt.starnumber.lol/screenshot?_=" .. Time.now())
 --     end, 15)
 -- end)
 
 setInterval(function()
     trace.log("INTERVAL")
-    img:setAttribute("src", "http://127.0.0.1:3000/screenshot?_=" .. Time.now())
+    img:setAttribute("src", "https://gurt.starnumber.lol/screenshot?_=" .. Time.now())
 end, 200)
 
 --         const keys = ['w', 'a', 's', 'd', 'space'];
@@ -35,7 +35,7 @@ img:on("click", function(event)
     }
     local bodyString = JSON.stringify(body)
     trace.log(bodyString)
-    fetch("http://127.0.0.1:3000/input?type=input&event=click", {
+    fetch("https://gurt.starnumber.lol/input?type=input&event=click", {
         method = "POST",
         body = bodyString
     })
@@ -62,7 +62,7 @@ gurt.body:on('keydown', function(event)
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/input?type=input&event=rightdown", {
+        fetch("https://gurt.starnumber.lol/input?type=input&event=rightdown", {
             method = "POST",
             body = bodyString
         })
@@ -75,7 +75,7 @@ gurt.body:on('keydown', function(event)
         trace.log("KEYDOWN")
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/input?type=input&event=keydown&key=" .. event.key, {
+        fetch("https://gurt.starnumber.lol/input?type=input&event=keydown&key=" .. event.key, {
             method = "POST",
             body = bodyString
         })
@@ -92,7 +92,7 @@ gurt.body:on('keyup', function(event)
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/input?type=input&event=rightup", {
+        fetch("https://gurt.starnumber.lol/input?type=input&event=rightup", {
             method = "POST",
             body = bodyString
         })
@@ -104,7 +104,7 @@ gurt.body:on('keyup', function(event)
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/input?type=input&event=keyup&key=" .. event.key, {
+        fetch("https://gurt.starnumber.lol/input?type=input&event=keyup&key=" .. event.key, {
             method = "POST",
             body = bodyString
         })
@@ -122,7 +122,7 @@ img:on('mousemove', function(event)
     if lastX ~= x or lastY ~= y then
         if timer:elapsed() > .150 then
             trace.log('Mouse at: ' .. x .. ', ' .. y)
-            fetch("http://127.0.0.1:3000/input?type=input&event=mousemove&x=" .. x .. "&y=" .. y, {
+            fetch("https://gurt.starnumber.lol/input?type=input&event=mousemove&x=" .. x .. "&y=" .. y, {
                 method = "POST"
             })
             lastX = x
@@ -148,7 +148,7 @@ img:on('mousedown', function(event)
     }
     local bodyString = JSON.stringify(body)
     trace.log(bodyString)
-    fetch("http://127.0.0.1:3000/input?type=input&event=mousedown", {
+    fetch("https://gurt.starnumber.lol/input?type=input&event=mousedown", {
         method = "POST",
         body = bodyString
     })
@@ -163,7 +163,7 @@ img:on('mouseup', function(event)
     }
     local bodyString = JSON.stringify(body)
     trace.log(bodyString)
-    fetch("http://127.0.0.1:3000/input?type=input&event=mouseup", {
+    fetch("https://gurt.starnumber.lol/input?type=input&event=mouseup", {
         method = "POST",
         body = bodyString
     })
@@ -193,7 +193,7 @@ classic_minecraft:on("click", function()
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://classic.minecraft.net/"), {
+        fetch("https://gurt.starnumber.lol/navigate?to=" .. urlEncode("https://classic.minecraft.net/"), {
             method = "POST",
             body = bodyString
         })
@@ -210,7 +210,7 @@ geofs:on("click", function()
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://www.geo-fs.com/"), {
+        fetch("https://gurt.starnumber.lol/navigate?to=" .. urlEncode("https://www.geo-fs.com/"), {
             method = "POST",
             body = bodyString
         })
@@ -227,10 +227,11 @@ doom:on("click", function()
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://diekmann.github.io/wasm-fizzbuzz/doom/"), {
-            method = "POST",
-            body = bodyString
-        })
+        fetch("https://gurt.starnumber.lol/navigate?to=" .. urlEncode("https://diekmann.github.io/wasm-fizzbuzz/doom/"),
+            {
+                method = "POST",
+                body = bodyString
+            })
     end, 100)
 end)
 
@@ -244,7 +245,7 @@ sortthecourt:on("click", function()
         }
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://graebor.itch.io/sort-the-court"), {
+        fetch("https://gurt.starnumber.lol/navigate?to=" .. urlEncode("https://graebor.itch.io/sort-the-court"), {
             method = "POST",
             body = bodyString
         })
