@@ -1,0 +1,78 @@
+<head>
+    <title>vibeslop</title>
+    <meta name="theme-color" content="#1a202c">
+    <style>
+        body { flex flex-col gap-4 p-6 bg-[#f8fafc] }
+        h1 { text-3xl font-bold }
+        button { bg-[#1b1b1b] text-white px-4 py-2 rounded hover:bg-[#2a2a2a] cursor-pointer }
+    </style>
+    <script>
+        -- Simple sendRequest without blocking tricks
+        local function sendRequest(endpoint, data)
+            return fetch("http://localhost:3000/" .. endpoint, {
+                method = "POST",
+                headers = { ["Content-Type"] = "application/json" },
+                body = JSON.stringify(data or {})
+            })
+        end
+
+        -- Keypress listener
+        gurt.body:on("keydown", function(event)
+            trace.log("Key pressed: " .. event.key)
+            local idk = sendRequest("keydown", { key = event.key, type = "input", event = "keydown" })
+            trace.log(idk.content)
+        end)
+
+        -- Attach buttons
+        local function attachButton(id)
+            local btn = gurt.select(id)
+            if btn then
+                btn:on("click", function()
+                    trace.log(id .. " clicked")
+                    sendRequest(string.sub(id, 2)) -- remove '#' for endpoint
+                end)
+            end
+        end
+
+        local function attachImg(id)
+            local img = gurt.select(id)
+            if img then
+                img:on("load", function()
+                    trace.log(id .. " loaded")
+                    local timestamp = Time.now()
+                    img.src = "http://localhost:3000/screenshot?_=" .. timestamp
+                end)
+            end
+        end
+
+        attachImg("#ss")
+
+        attachButton("#btn-1")
+        attachButton("#btn-2")
+        attachButton("#btn-3")
+
+        -- Attach checkboxes
+        local function attachCheckbox(id)
+            local cb = gurt.select(id)
+            if cb then
+                cb:on("change", function(event)
+                    trace.log(id .. ": " .. tostring(event.value))
+                    sendRequest(string.sub(id, 2), { value = event.value })
+                end)
+            end
+        end
+
+        attachCheckbox("#check-1")
+        attachCheckbox("#check-2")
+    </script>
+</head>
+
+<body>
+    <h1>JS → Gurted Port Test</h1>
+    <button id="btn-1">Button 1</button>
+    <button id="btn-2">Button 2</button>
+    <button id="btn-3">Button 3</button>
+    <input type="checkbox" id="check-1" />
+    <input type="checkbox" id="check-2" />
+    <img src="http://localhost:3000/screenshot" alt="" id="ss">
+</body>

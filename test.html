@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="margin: 0; padding: 0;">
+    <img src="http://localhost:3000/screenshot" alt="" id="ss">
+    <input type="checkbox" id="w">W</input>
+    <label for="w">W</label>
+    <input type="checkbox" id="a">A</input>
+    <label for="a">A</label>
+    <input type="checkbox" id="s">S</input>
+    <label for="s">S</label>
+    <input type="checkbox" id="d">D</input>
+    <label for="d">D</label>
+    <input type="checkbox" id="space">Space</input>
+    <label for="space">Space</label>
+    <button id="Enter">Enter</button>
+    <button id="Escape">Esc</button>
+
+    <div>
+        <h1>
+            Games
+        </h1>
+        <button id="classicraft">Minecraft Classic</button>
+        <button id="stickman_hook">Stickman Hook</button>
+        <button id="geofs">Geofs</button>
+        <button id="sortthecourt">Sort the Court</button>
+    </div>
+    <script>
+        const img = document.querySelector('#ss');
+
+        const dimensions = fetch('http://localhost:3000/size')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                img.width = data.width;
+                img.height = data.height;
+            })
+            .catch(() => {
+                console.log('Image fetch error');
+            });
+
+        img.addEventListener('load', () => {
+            console.log('Image loaded');
+        }); 
+        img.addEventListener('error', () => {
+            console.log('Image error');
+        });
+        
+        img.addEventListener('load', () => {
+            console.log('Image loaded');
+            setTimeout(() => {
+                img.src = 'http://localhost:3000/screenshot?_=' + Date.now();
+            }, 10);
+        }); 
+        const keys = ['w', 'a', 's', 'd', 'space'];
+        keys.forEach(key => {
+            const k = document.querySelector('#' + key)
+            k.addEventListener('click', () => {
+                if (k.checked) {
+                    if (key === 'space') {
+                        key = ' ';
+                    }
+                    const body = { event: 'keydown', key, type: 'input' };
+                    fetch('http://localhost:3000/input', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(body)
+                    });
+                } else {
+                    const body = { event: 'keyup', key, type: 'input' };
+                    fetch('http://localhost:3000/input', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(body)
+                    });
+                }
+            });
+        })
+
+        const buttons = ['Enter', 'Escape'];
+        buttons.forEach(button => {
+            const b = document.querySelector('#' + button)
+            b.addEventListener('click', () => {
+                const body = { event: 'keydown', key: button, type: 'input' };
+                fetch('http://localhost:3000/input', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+                setTimeout(() => {
+                    const body = { event: 'keyup', key: button, type: 'input' };
+                    fetch('http://localhost:3000/input', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(body)
+                    });
+                }, 100)
+            });
+        })
+
+        // img.addEventListener('click', (e) => {
+        //     const body = { event: 'click', x: e.clientX, y: e.clientY, type: 'input' };
+        //     fetch('http://localhost:3000/input', {
+        //         method: 'POST',
+        //         headers: {
+        //             'Content-Type': 'application/json'
+        //         },
+        //         body: JSON.stringify(body)
+        //     });
+        // });
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+
+        img.addEventListener('mousedown', (e) => {
+            const body = { event: 'mousedown', type: 'input' };
+            
+            fetch('http://localhost:3000/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+        });
+
+        img.addEventListener('mouseup', (e) => {
+            const body = { event: 'mouseup', type: 'input' };
+            if (e.button === 2) {
+                body.event = 'rightup';
+            }
+            fetch('http://localhost:3000/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const body = { event: 'mousemove', x: e.clientX, y: e.clientY, type: 'input' };
+            fetch('http://localhost:3000/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+        });
+
+        // Keep track of pressed keys to avoid sending repeats
+const pressedKeys = new Set();
+
+document.addEventListener('keydown', (e) => {
+    let key = e.key;
+
+    // Normalize some keys
+    if (key === ' ') key = 'Space';
+
+    if (key === 'c') {
+        const body = { event: 'rightdown', type: 'input' };
+            fetch('http://localhost:3000/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+            return
+    }
+
+    if (!pressedKeys.has(key)) {
+        pressedKeys.add(key);
+
+        const body = { event: 'keydown', key, type: 'input' };
+        fetch('http://localhost:3000/input', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+    }
+});
+
+document.addEventListener('keyup', (e) => {
+    let key = e.key;
+    if (key === ' ') key = 'Space';
+
+    if (key === 'c') {
+        const body = { event: 'rightup', type: 'input' };
+            fetch('http://localhost:3000/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+            return
+    }
+
+
+    pressedKeys.delete(key);
+
+    const body = { event: 'keyup', key, type: 'input' };
+    fetch('http://localhost:3000/input', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+});
+
+    const classicraft = document.querySelector('#classicraft')
+    classicraft.addEventListener('click', () => {
+        setTimeout(() => {
+            const body = { event: 'keyup', key: 'c', type: 'input' };
+            fetch('http://localhost:3000/navigate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: 'https://classic.minecraft.net/' })
+            });
+        }, 100)
+    });
+
+    const stickman_hook = document.querySelector('#stickman_hook')
+    stickman_hook.addEventListener('click', () => {
+        setTimeout(() => {
+            const body = { event: 'keyup', key: 'c', type: 'input' };
+            fetch('http://localhost:3000/navigate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: 'https://poki.com/it/g/stickman-hook' })
+            });
+        }, 100)
+    });
+
+    const geofs = document.querySelector('#geofs')
+    geofs.addEventListener('click', () => {
+        setTimeout(() => {
+            const body = { event: 'keyup', key: 'c', type: 'input' };
+            fetch('http://localhost:3000/navigate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: 'https://geo-fs.com/' })
+            });
+        }, 100)
+    });
+
+    const sortTheCourt = document.querySelector('#sortthecourt')
+    sortTheCourt.addEventListener('click', () => {
+        setTimeout(() => {
+            const body = { event: 'keyup', key: 'c', type: 'input' };
+            fetch('http://localhost:3000/navigate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: 'https://poki.com/en/g/sort-the-court' })
+            });
+        }, 100)
+    });
+
+    </script>
+</body>
+</html>
