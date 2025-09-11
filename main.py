@@ -6,7 +6,7 @@ import os
 # Paths
 TEMPLATE_FILE = "gurt.html"
 LUA_FILE = "script.lua"
-OUTPUT_FILE = "out.html"
+OUTPUT_FILE = "index.html"
 
 def compile():
     """Recompile out.html by replacing __LUA__ with the Lua file contents."""
