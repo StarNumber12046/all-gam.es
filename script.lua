@@ -11,13 +11,13 @@ trace.log(img:getAttribute("src"))
 --             console.log('Image loaded');
 --         }); 
 
-img:on("load", function()
-    trace.log("LOAD")
-    setTimeout(function()
-        trace.log("TIMEOUT")
-        img:setAttribute("src", "http://127.0.0.1:3000/screenshot?_=" .. Time.now())
-    end, 15)
-end)
+-- img:on("load", function()
+--     trace.log("LOAD")
+--     setTimeout(function()
+--         trace.log("TIMEOUT")
+--         img:setAttribute("src", "http://127.0.0.1:3000/screenshot?_=" .. Time.now())
+--     end, 15)
+-- end)
 
 setInterval(function()
     trace.log("INTERVAL")
@@ -200,23 +200,6 @@ classic_minecraft:on("click", function()
     end, 100)
 end)
 
-local stickman_hook = gurt.select("#stickman_hook")
-stickman_hook:on("click", function()
-    setTimeout(function()
-        local body = {
-            event = "keyup",
-            key = "c",
-            type = "input"
-        }
-        local bodyString = JSON.stringify(body)
-        trace.log(bodyString)
-        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://poki.com/it/g/stickman-hook"), {
-            method = "POST",
-            body = bodyString
-        })
-    end, 100)
-end)
-
 local geofs = gurt.select("#geofs")
 geofs:on("click", function()
     setTimeout(function()
@@ -228,6 +211,40 @@ geofs:on("click", function()
         local bodyString = JSON.stringify(body)
         trace.log(bodyString)
         fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://www.geo-fs.com/"), {
+            method = "POST",
+            body = bodyString
+        })
+    end, 100)
+end)
+
+local doom = gurt.select("#doom")
+doom:on("click", function()
+    setTimeout(function()
+        local body = {
+            event = "keyup",
+            key = "c",
+            type = "input"
+        }
+        local bodyString = JSON.stringify(body)
+        trace.log(bodyString)
+        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://diekmann.github.io/wasm-fizzbuzz/doom/"), {
+            method = "POST",
+            body = bodyString
+        })
+    end, 100)
+end)
+
+local sortthecourt = gurt.select("#sortthecourt")
+sortthecourt:on("click", function()
+    setTimeout(function()
+        local body = {
+            event = "keyup",
+            key = "c",
+            type = "input"
+        }
+        local bodyString = JSON.stringify(body)
+        trace.log(bodyString)
+        fetch("http://127.0.0.1:3000/navigate?to=" .. urlEncode("https://graebor.itch.io/sort-the-court"), {
             method = "POST",
             body = bodyString
         })

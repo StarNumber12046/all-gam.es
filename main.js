@@ -69,6 +69,9 @@ class BrowserController {
                         case "Right":
                             inputEvent.key = "ArrowRight";
                             break;
+                        case "Ctrl":
+                            inputEvent.key = "Control";
+                            break;
                     }
                 }
                 console.log(inputEvent);
@@ -139,6 +142,16 @@ class BrowserController {
         });
         // Navigate to URL
         this.app.post("/navigate", async (req, res) => {
+            const allowedDomains = [
+                "poki.it",
+                "classic.minecraft.net",
+                "www.geo-fs.com",
+                "poki.com",
+                "gurted.com",
+                "diekmann.github.io",
+                "graebor.itch.io",
+            ];
+            // Check if the URL is allowed
             try {
                 if (!this.page) {
                     return res.status(500).json({ error: "Browser not initialized" });
@@ -152,6 +165,10 @@ class BrowserController {
                 }
                 if (!url) {
                     return res.status(400).json({ error: "URL required" });
+                }
+                const urlDomain = new URL(url).hostname;
+                if (!allowedDomains.includes(urlDomain)) {
+                    return res.status(400).json({ error: "URL not allowed" });
                 }
                 await this.page.goto(url);
                 res.json({ success: true, url });
@@ -174,7 +191,7 @@ class BrowserController {
         try {
             console.log("Launching browser...");
             this.browser = await chromium.launch({
-                headless: false,
+                headless: true,
                 args: ["--no-sandbox", "--disable-setuid-sandbox"], // For Docker/Linux compatibility
             });
             // get size of the screen
